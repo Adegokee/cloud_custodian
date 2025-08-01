@@ -1,0 +1,9 @@
+policies:
+  - name: old-rds-snapshots
+    resource: rds-snapshot
+    filters:
+      - type: age
+        days: 30
+        op: gt
+    actions:
+      - delete

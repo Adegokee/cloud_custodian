@@ -1,0 +1,9 @@
+policies:
+  - name: delete-unused-iam-users
+    resource: iam-user
+    filters:
+      - type: credential
+        key: access_key1.last_used_date
+        value: null
+    actions:
+      - delete

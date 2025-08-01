@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  custodian:
+    image: cloudcustodian/c7n
+    container_name: cloudcustodian
+    volumes:
+      - ~/.aws:/root/.aws:ro
+      - ./policies:/policies:ro
+      - ./logs:/logs
+    working_dir: /policies
+    entrypoint: >
+      sh -c "custodian run -s /logs s3-tag-compliance.yml ec2-unused.yml iam-unused-users.yml cloudtrail-encryption.yml rds-snapshot-age.yml"

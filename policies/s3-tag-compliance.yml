@@ -1,0 +1,10 @@
+policies:
+  - name: s3-missing-required-tags
+    resource: s3
+    filters:
+      - "tag:Environment": absent
+    actions:
+      - type: mark-for-op
+        tag:CustodianCleanup
+        op: delete
+        days: 7

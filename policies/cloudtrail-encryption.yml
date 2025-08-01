@@ -1,0 +1,10 @@
+policies:
+  - name: ensure-cloudtrail-encrypted
+    resource: cloudtrail
+    filters:
+      - type: value
+        key: kms_key_id
+        value: absent
+    actions:
+      - type: set-encrypted
+        key: alias/aws/cloudtrail

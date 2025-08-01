@@ -1,0 +1,11 @@
+policies:
+  - name: ec2-unused-instances
+    resource: ec2
+    filters:
+      - type: value
+        key: "tag:Owner"
+        value: absent
+      - type: instance-age
+        days: 30
+    actions:
+      - stop
